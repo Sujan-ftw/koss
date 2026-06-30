@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Remix: Remix: Remix: Remix: Remix: Remix: KROSS OS",
+  "description": "KROSS is an Autonomous Living Operating System designed to proactively help users finish important work. It blends a sensory Web Audio synthesizer, live interactive particles, glassmorphic widgets, and a cinematic interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

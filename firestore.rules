@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global catch-all default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Rules for workspace_notes
+    match /workspace_notes/{noteId} {
+      allow get: if isSignedIn() && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      
+      allow create: if isSignedIn() && isValidId(noteId) 
+                    && incoming().userId == request.auth.uid
+                    && incoming().title is string && incoming().title.size() <= 200
+                    && incoming().content is string && incoming().content.size() <= 10000;
+                    
+      allow update: if isSignedIn() && isValidId(noteId)
+                    && existing().userId == request.auth.uid
+                    && incoming().userId == request.auth.uid
+                    && incoming().title is string && incoming().title.size() <= 200
+                    && incoming().content is string && incoming().content.size() <= 10000;
+                    
+      allow delete: if isSignedIn() && existing().userId == request.auth.uid;
+    }
+
+    // Rules for workspace_tasks
+    match /workspace_tasks/{taskId} {
+      allow get: if isSignedIn() && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      
+      allow create: if isSignedIn() && isValidId(taskId)
+                    && incoming().userId == request.auth.uid
+                    && incoming().title is string && incoming().title.size() <= 200
+                    && incoming().completed is bool;
+                    
+      allow update: if isSignedIn() && isValidId(taskId)
+                    && existing().userId == request.auth.uid
+                    && incoming().userId == request.auth.uid
+                    && incoming().title is string && incoming().title.size() <= 200
+                    && incoming().completed is bool;
+                    
+      allow delete: if isSignedIn() && existing().userId == request.auth.uid;
+    }
+
+    // Rules for users profiles
+    match /users/{email} {
+      allow get, write: if isSignedIn() && request.auth.token.email == email;
+    }
+  }
+}

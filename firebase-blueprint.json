@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "workspace_notes": {
+      "title": "Workspace Note",
+      "description": "User notes synced to Cloud Firestore",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the note"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the note"
+        },
+        "content": {
+          "type": "string",
+          "description": "Markdown or text content of the note"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-side timestamp of creation"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Google UID of the owner"
+        }
+      },
+      "required": ["id", "title", "content", "createdAt", "userId"]
+    },
+    "workspace_tasks": {
+      "title": "Workspace Task",
+      "description": "Custom high-priority tasks with persistent cloud tracking",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the task"
+        },
+        "title": {
+          "type": "string",
+          "description": "Task description"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Status of completion"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-side timestamp of creation"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Google UID of the owner"
+        }
+      },
+      "required": ["id", "title", "completed", "createdAt", "userId"]
+    }
+  },
+  "firestore": {
+    "workspace_notes/{noteId}": {
+      "schema": "workspace_notes",
+      "description": "Notes synced across user devices"
+    },
+    "workspace_tasks/{taskId}": {
+      "schema": "workspace_tasks",
+      "description": "Real-time task tracking persisted in Cloud Firestore"
+    }
+  }
+}
